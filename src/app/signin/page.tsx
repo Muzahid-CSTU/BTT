@@ -1,13 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 
-const SigninPage = () => {
+const SigninForm = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
+
   const [loading, setLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState<"google" | "github" | null>(null);
 
@@ -24,7 +27,7 @@ const SigninPage = () => {
     }
 
     if (!password) {
-      toast.error("পাসওয়ার্ড দিতে হবে!");
+      toast.error("পাসওয়ার্ড প্রদান করুন!");
       return;
     }
 
@@ -34,7 +37,7 @@ const SigninPage = () => {
       const { data, error } = await authClient.signIn.email({
         email,
         password,
-        callbackURL: "/",
+        callbackURL: callbackUrl,
       });
 
       if (error) {
@@ -44,7 +47,7 @@ const SigninPage = () => {
 
       if (data) {
         toast.success("সফলভাবে সাইন ইন হয়েছে!");
-        router.push("/");
+        router.push(callbackUrl);
         router.refresh();
       }
     } catch {
@@ -64,7 +67,7 @@ const SigninPage = () => {
 
       await authClient.signIn.social({
         provider,
-        callbackURL: "/",
+        callbackURL: callbackUrl,
       });
     } catch {
       localStorage.removeItem("auth_toast_message");
@@ -186,7 +189,7 @@ const SigninPage = () => {
         <p className="mt-5 text-center text-xs text-gray-500">
           অ্যাকাউন্ট নেই?{" "}
           <Link
-            href="/signup"
+            href={`/signup${callbackUrl !== "/" ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`}
             className="font-semibold text-[#058241] hover:underline"
           >
             সাইন আপ করুন
@@ -201,6 +204,14 @@ const SigninPage = () => {
         <span>←</span> হোম পেজে ফিরে যান
       </Link>
     </div>
+  );
+};
+
+const SigninPage = () => {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f3f6f4]" />}>
+      <SigninForm />
+    </Suspense>
   );
 };
 
