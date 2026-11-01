@@ -237,7 +237,7 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
       <div className="mx-auto max-w-5xl">
         <nav
           aria-label="Breadcrumb"
-          className="mb-3 flex flex-wrap items-center gap-2 text-[11px] text-[#59645b]"
+          className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#1D271F]"
         >
           <Link href="/" className="hover:text-green-700">
             হোম
@@ -254,7 +254,7 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
 
           <span aria-hidden="true">›</span>
 
-          <span className="font-medium text-[#303a32]">{details.nameBn}</span>
+          <span className="font-medium text-[#1D271F]">{details.nameBn}</span>
         </nav>
 
         <section className="flex flex-col justify-between gap-3 rounded-2xl border border-[#e0e8e1] bg-[#fbfdfb] p-4 sm:flex-row sm:items-center sm:px-5 sm:py-4">
@@ -266,15 +266,15 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-lg font-extrabold leading-7 text-[#303a32] sm:text-xl">
+              <h1 className="text-lg font-bold leading-7 text-[#1D271F] sm:text-xl">
                 {details.nameBn}
               </h1>
 
-              <p className="text-[11px] text-[#778078]">
+              <p className="text-sm text-[#778078]">
                 প্রতি {getUnit(details.unit)} · {details.categoryNameBn}
               </p>
 
-              <p className="mt-1 text-[11px] text-[#59645b]">
+              <p className="mt-1 text-sm text-[#1D271F]">
                 {details.yesterday < details.today
                   ? `গতকালের তুলনায় আজ দাম বেড়েছে ${bnNumber(
                       details.today - details.yesterday
@@ -290,13 +290,13 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
 
           <div className="flex shrink-0 items-center justify-between gap-4 rounded-xl bg-[#f0f5f0] px-4 py-3 sm:min-w-[105px] sm:flex-col sm:gap-0 sm:text-center">
             <div>
-              <p className="text-[10px] text-[#778078]">আজকের দাম</p>
+              <p className="text-sm text-[#778078]">আজকের দাম</p>
 
-              <p className="text-2xl font-extrabold leading-8 text-[#303a32]">
+              <p className="text-3xl font-bold leading-8 text-[#1D271F]">
                 {bnNumber(details.today)}
               </p>
 
-              <p className="text-[10px] text-[#778078]">
+              <p className="text-sm text-[#778078]">
                 টাকা / {getUnit(details.unit)}
               </p>
             </div>
@@ -304,10 +304,10 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
             <p
               className={`text-[11px] font-bold ${
                 trend === "up"
-                  ? "text-red-600"
+                  ? "text-[#D03739]"
                   : trend === "down"
-                    ? "text-green-700"
-                    : "text-gray-500"
+                    ? "text-[#1A9951]"
+                    : "text-[#1D271F]"
               }`}
             >
               {trend === "up" ? "▲" : trend === "down" ? "▼" : "−"}{" "}
@@ -317,48 +317,48 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
         </section>
 
         <section className="mt-3 rounded-2xl border border-[#e0e8e1] bg-[#fbfdfb] p-3 sm:p-4">
-          <h2 className="mb-3 text-sm font-bold text-[#303a32]">
+          <h2 className="mb-3 text-lg font-semibold text-[#1D271F]">
             দামের সারসংক্ষেপ
           </h2>
 
           {marketSummary ? (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#e2eae3] px-3 py-3">
-                <p className="text-[11px] text-[#778078]">সর্বনিম্ন দাম</p>
+              <div className="rounded-xl border border-[#E1E8E1] px-3 py-3">
+                <p className="text-xs text-[#1D271F]">সর্বনিম্ন দাম</p>
 
-                <p className="mt-1 text-base font-bold text-[#199653]">
+                <p className="mt-1 text-2xl font-bold text-[#1A9951]">
                   {bnNumber(marketSummary.lowest)}{" "}
-                  <span className="text-xs font-medium">টাকা</span>
+                  <span className="text-sm font-medium">টাকা</span>
                 </p>
 
-                <p className="mt-1 text-[10px] text-[#778078]">
-                  সব বাজারগুলোর মধ্যে
+                <p className="mt-1 text-xs text-[#1D271F]">
+                  সবচেয়ে কম দামের বাজার
                 </p>
               </div>
 
               <div className="rounded-xl border border-[#e2eae3] px-3 py-3">
-                <p className="text-[11px] text-[#778078]">সর্বোচ্চ দাম</p>
+                <p className="text-xs text-[#1D271F]">সর্বোচ্চ দাম</p>
 
-                <p className="mt-1 text-base font-bold text-[#dc4843]">
+                <p className="mt-1 text-2xl font-bold text-[#D03739]">
                   {bnNumber(marketSummary.highest)}{" "}
-                  <span className="text-xs font-medium">টাকা</span>
+                  <span className="text-sm font-medium">টাকা</span>
                 </p>
 
                 <p className="mt-1 text-[10px] text-[#778078]">
-                  সব বাজারগুলোর মধ্যে
+                  সবচেয়ে বেশি দামের বাজার
                 </p>
               </div>
 
               <div className="rounded-xl border border-[#e2eae3] px-3 py-3">
-                <p className="text-[11px] text-[#778078]">আনুমানিক গড় দাম</p>
+                <p className="text-xs text-[#1D271F]">গড় দাম</p>
 
-                <p className="mt-1 text-base font-bold text-[#199653]">
+                <p className="mt-1 text-2xl font-bold text-[#05893E]">
                   {bnNumber(marketSummary.average)}{" "}
-                  <span className="text-xs font-medium">টাকা</span>
+                  <span className="text-sm font-medium">টাকা</span>
                 </p>
 
-                <p className="mt-1 text-[10px] text-[#778078]">
-                  প্রতিটি বাজারের মধ্যমানের গড়
+                <p className="mt-1 text-xs text-[#1D271F]">
+                  প্রতি কেজি-এর হিসাবে
                 </p>
               </div>
             </div>
@@ -368,24 +368,24 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
             </div>
           )}
 
-          <h2 className="mb-3 mt-4 text-sm font-bold text-[#303a32]">
+          <h2 className="mb-3 mt-4 text-lg font-semibold text-[#1D271F]">
             বাজারভিত্তিক আজকের দাম
           </h2>
 
           {markets && markets.length > 0 ? (
             <div className="overflow-x-auto rounded-xl border border-[#e0e8e1]">
-              <table className="w-full min-w-[600px] border-collapse text-left text-[11px]">
+              <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                 <thead className="bg-[#fbfdfb] text-[#778078]">
                   <tr>
-                    <th className="px-3 py-3 font-semibold">বাজার</th>
-                    <th className="px-3 py-3 font-semibold">বিভাগ</th>
-                    <th className="px-3 py-3 text-right font-semibold">
+                    <th className="px-3 py-3 font-bold">বাজার</th>
+                    <th className="px-3 py-3 font-bold">বিভাগ</th>
+                    <th className="px-3 py-3 text-right font-bold">
                       সর্বনিম্ন
                     </th>
-                    <th className="px-3 py-3 text-right font-semibold">
+                    <th className="px-3 py-3 text-right font-bold">
                       সর্বোচ্চ
                     </th>
-                    <th className="px-3 py-3 text-right font-semibold">গড়</th>
+                    <th className="px-3 py-3 text-right font-bold">গড়</th>
                   </tr>
                 </thead>
 
@@ -399,23 +399,23 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
                           : "border-t border-[#dce5dd] bg-[#fbfdfb]"
                       }
                     >
-                      <td className="px-3 py-2.5 font-medium text-[#303a32]">
+                      <td className="px-3 py-2.5 font-medium text-[#1D271F]">
                         {market.market}
                       </td>
 
-                      <td className="px-3 py-2.5 text-[#59645b]">
+                      <td className="px-3 py-2.5 text-[#1D271F]">
                         {market.division}
                       </td>
 
-                      <td className="px-3 py-2.5 text-right text-[#303a32]">
+                      <td className="px-3 py-2.5 text-right text-[#1D271F]">
                         {bnNumber(market.min)} টাকা
                       </td>
 
-                      <td className="px-3 py-2.5 text-right text-[#303a32]">
+                      <td className="px-3 py-2.5 text-right text-[#1D271F]">
                         {bnNumber(market.max)} টাকা
                       </td>
 
-                      <td className="px-3 py-2.5 text-right font-bold text-[#303a32]">
+                      <td className="px-3 py-2.5 text-right font-semibold text-[#1D271F]">
                         {bnNumber((market.min + market.max) / 2)} টাকা
                       </td>
                     </tr>

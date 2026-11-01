@@ -64,7 +64,7 @@ const NavbarContent = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-[#F3FBF4]">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#058241] shadow-sm">
@@ -82,7 +82,7 @@ const NavbarContent = () => {
             <h1 className="text-xl font-bold tracking-tight text-[#1a2a22]">
               বাজার দর
             </h1>
-            <p className="text-xs text-gray-500">{currentDate}</p>
+            <p className="text-xs text-[#1D271F]">{currentDate}</p>
           </div>
         </Link>
 
@@ -113,7 +113,7 @@ const NavbarContent = () => {
                   )}
                 </div>
 
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-sm font-semibold text-[#1D271F]">
                   {session.user.name}
                 </span>
 
@@ -123,10 +123,10 @@ const NavbarContent = () => {
               {menuOpen && (
                 <div className="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-gray-100 bg-white py-1.5 shadow-lg">
                   <div className="border-b border-gray-100 px-4 py-2">
-                    <p className="truncate text-xs font-semibold text-gray-800">
+                    <p className="truncate text-xs font-semibold text-[#1D271F]">
                       {session.user.name}
                     </p>
-                    <p className="truncate text-[11px] text-gray-500">
+                    <p className="truncate text-xs text-[#1D271F]">
                       {session.user.email}
                     </p>
                   </div>
@@ -134,17 +134,17 @@ const NavbarContent = () => {
                   <Link
                     href="/profile"
                     onClick={() => setMenuOpen(false)}
-                    className="block px-4 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
+                    className="block px-4 py-2 text-xs font-medium text-[#1D271F] transition hover:bg-gray-50"
                   >
-                    প্রোফাইল
+                    👤 প্রোফাইল
                   </Link>
 
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full px-4 py-2 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
+                    className="w-full px-4 py-2 text-left text-xs font-medium text-[#D03739] transition hover:bg-red-50"
                   >
-                    সাইন আউট
+                    ↩ সাইন আউট
                   </button>
                 </div>
               )}
@@ -153,14 +153,14 @@ const NavbarContent = () => {
             <div className="flex items-center gap-3">
               <Link
                 href="/signin"
-                className="px-2 py-2 text-sm font-medium text-gray-800 transition hover:text-green-700"
+                className="px-2 py-2 text-sm font-semibold text-[#1D271F] transition hover:text-green-700"
               >
                 সাইন ইন
               </Link>
 
               <Link
                 href="/signup"
-                className="rounded-lg bg-[#058241] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#046e37]"
+                className="rounded-lg border-[#047F39] bg-[#05893E] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#046e37]"
               >
                 সাইন আপ
               </Link>
@@ -171,7 +171,7 @@ const NavbarContent = () => {
 
       <nav
         aria-label="পণ্যের ক্যাটাগরি"
-        className="border-t border-gray-200/80 bg-gray-50/50"
+        className="border-t border-[#E1E8E1] bg-[#FAFCFA]"
       >
         <ul className="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-6">
           {categoryList.map((item) => {

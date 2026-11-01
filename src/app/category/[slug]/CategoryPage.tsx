@@ -150,12 +150,12 @@ const CategoryPage = ({ slug }: CategoryPageProps) => {
           </div>
 
           <div>
-            <h1 className="text-lg font-bold text-[#303a32]">
+            <h1 className="text-2xl font-bold text-[#1D271F]">
               {categoryName}
             </h1>
 
-            <p className="text-xs text-[#778078]">
-              {bnNumber(categoryProducts.length)}টি পণ্যের বর্তমান বাজারদর
+            <p className="text-sm text-[#778078]">
+              {bnNumber(categoryProducts.length)}টি পণ্যের আজকের দাম ও পরিবর্তন
             </p>
           </div>
         </div>
@@ -163,7 +163,7 @@ const CategoryPage = ({ slug }: CategoryPageProps) => {
         <div className="mt-4 flex items-center justify-end gap-2 rounded-xl border border-[#e2eae3] bg-[#fbfdfb] p-3">
           <label
             htmlFor="sort-products"
-            className="text-xs text-[#778078]"
+            className="text-sm text-[#778078]"
           >
             সাজান
           </label>
@@ -174,7 +174,7 @@ const CategoryPage = ({ slug }: CategoryPageProps) => {
             onChange={(event) =>
               setSortBy(event.target.value as SortOption)
             }
-            className="max-w-full rounded-lg border border-[#e2eae3] bg-white px-3 py-2 text-xs text-[#303a32] outline-none focus:border-green-600"
+            className="max-w-full rounded-lg border border-[#e2eae3] bg-white px-3 py-2 text-xs text-[#1D271F] outline-none focus:border-green-600"
           >
             <option value="default">ডিফল্ট</option>
             <option value="low">দাম: কম থেকে বেশি</option>
@@ -182,7 +182,7 @@ const CategoryPage = ({ slug }: CategoryPageProps) => {
           </select>
         </div>
 
-        <p className="my-3 text-xs text-[#778078]">
+        <p className="my-3 text-sm text-[#778078]">
           মোট {bnNumber(sortedProducts.length)}টি পণ্য দেখানো হচ্ছে
         </p>
 
@@ -255,15 +255,6 @@ const CategoryPage = ({ slug }: CategoryPageProps) => {
               </Link>
             );
           })}
-        </div>
-
-        <div className="mt-6">
-          <Link
-            href="/"
-            className="text-sm font-medium text-green-700 hover:underline"
-          >
-            ← হোম পেজে ফিরে যান
-          </Link>
         </div>
       </div>
     </section>

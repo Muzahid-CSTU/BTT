@@ -38,9 +38,9 @@ const PriceFallers = () => {
   return (
     <section className="bg-[#f0f5f0] px-4 py-3 sm:px-5">
       <div className="mx-auto max-w-6xl">
-        <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-[#303a32]">
+        <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-[#1D271F]">
           <span
-            className="text-[13px] leading-none text-[#159653]"
+            className="text-base leading-none text-[#1A9951]"
             aria-hidden="true"
           >
             ▼
@@ -77,11 +77,11 @@ const PriceFallers = () => {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="truncate text-[13px] font-bold leading-5 text-[#303a32]">
+                    <h3 className="truncate text-base font-semibold leading-5 text-[#1D271F]">
                       {product.nameBn}
                     </h3>
 
-                    <p className="text-[10px] text-[#778078]">
+                    <p className="text-xs text-[#1D271F]">
                       প্রতি {getUnit(product.unit)}
                     </p>
                   </div>
@@ -89,19 +89,19 @@ const PriceFallers = () => {
 
                 <div className="mt-2 flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-[10px] leading-4 text-[#778078]">
+                    <p className="text-xs leading-4 text-[#1D271F]">
                       আজকের দাম
                     </p>
 
-                    <p className="text-sm font-bold leading-5 text-[#303a32]">
+                    <p className="text-xl font-bold leading-5 text-[#1D271F]">
                       {bnNumber(product.today)}{" "}
-                      <span className="text-[11px] font-medium">
+                      <span className="text-sm font-medium">
                         টাকা
                       </span>
                     </p>
                   </div>
 
-                  <span className="mb-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#edf6ef] px-2 py-1 text-[9px] font-bold text-[#159653]">
+                  <span className="mb-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-[#edf6ef] px-2 py-1 text-xs font-semibold text-[#1A9951]">
                     <span aria-hidden="true">▼</span>
                     {bnNumber(Math.abs(product.change?.pct ?? 0))}%
                   </span>

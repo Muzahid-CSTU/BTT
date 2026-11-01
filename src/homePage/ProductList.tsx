@@ -32,7 +32,7 @@ const ProductList = () => {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-3">
-          <h2 className="text-base font-bold text-[#303a32]">
+          <h2 className="text-xl font-bold text-[#1D271F]">
             সব পণ্য
           </h2>
 
@@ -100,11 +100,11 @@ const ProductList = () => {
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="truncate text-[13px] font-bold leading-5 text-[#303a32]">
+                      <h3 className="truncate text-base font-semibold leading-5 text-[#1D271F]">
                         {product.nameBn}
                       </h3>
 
-                      <p className="text-[10px] text-[#778078]">
+                      <p className="text-xs text-[#1D271F]">
                         প্রতি {getUnit(product.unit)}
                       </p>
                     </div>
@@ -112,25 +112,25 @@ const ProductList = () => {
 
                   <div className="mt-2 flex items-end justify-between gap-2">
                     <div>
-                      <p className="text-[10px] leading-4 text-[#778078]">
+                      <p className="text-xs leading-4 text-[#1D271F]">
                         আজকের দাম
                       </p>
 
-                      <p className="text-sm font-bold leading-5 text-[#303a32]">
+                      <p className="text-xl font-bold leading-5 text-[#1D271F]">
                         {bnNumber(product.today)}{" "}
-                        <span className="text-[11px] font-medium">
+                        <span className="text-sm font-medium">
                           টাকা
                         </span>
                       </p>
                     </div>
 
                     <span
-                      className={`mb-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[9px] font-bold ${
+                      className={`mb-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold ${
                         trend === "up"
-                          ? "bg-[#fdf0ef] text-[#dc4843]"
+                          ? "bg-[#fdf0ef] text-[#D03739]"
                           : trend === "down"
-                            ? "bg-[#edf6ef] text-[#199653]"
-                            : "bg-[#edf2ed] text-[#68736a]"
+                            ? "bg-[#edf6ef] text-[#1A9951]"
+                            : "bg-[#edf2ed] text-[#1D271F]"
                       }`}
                     >
                       {trend === "up" ? (

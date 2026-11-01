@@ -127,10 +127,10 @@ const ProfilePage = () => {
             </div>
 
             <div className="min-w-0">
-              <h2 className="truncate text-xl font-bold text-[#222e25]">
+              <h2 className="truncate text-xl font-bold text-[#1D271F]">
                 {user.name}
               </h2>
-              <p className="truncate text-xs text-[#7d8b80]">{user.email}</p>
+              <p className="truncate text-base text-[#7d8b80]">{user.email}</p>
             </div>
           </div>
 
@@ -143,13 +143,12 @@ const ProfilePage = () => {
           </button>
         </div>
 
-        {/* Edit Form */}
         <div className="mt-5 rounded-3xl border border-[#e2ece3] bg-white p-6 shadow-sm sm:p-7">
           <h3 className="mb-4 text-base font-bold text-[#222e25]">তথ্য</h3>
 
           <form onSubmit={handleUpdate} className="space-y-4">
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#222e25]">
+              <label className="mb-1.5 block text-lg font-semibold text-[#1D271F]">
                 নাম
               </label>
               <input

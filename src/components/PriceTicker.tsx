@@ -84,21 +84,21 @@ const PriceTicker = () => {
               >
                 <ProductIcon product={product} />
 
-                <span className="whitespace-nowrap text-xs font-medium text-[#303a32] sm:text-sm">
+                <span className="whitespace-nowrap text-sm font-medium text-[#1D271F] sm:text-sm">
                   {product.nameBn}
                 </span>
 
-                <span className="whitespace-nowrap text-xs font-semibold text-[#303a32] sm:text-sm">
+                <span className="whitespace-nowrap text-xs font-normal text-[#1D271F] sm:text-sm">
                   {bnNumber(product.today)} টাকা/{getUnit(product.unit)}
                 </span>
 
                 <span
                   className={`flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold sm:text-sm ${
                     direction === "up"
-                      ? "text-[#dc3f43]"
+                      ? "text-[#D03739]"
                       : direction === "down"
-                        ? "text-[#159653]"
-                        : "text-[#68736a]"
+                        ? "text-[#1A9951]"
+                        : "text-[#1D271F]"
                   }`}
                 >
                   {direction === "up" ? (
