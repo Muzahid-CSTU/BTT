@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { API_BASE_URL } from "@/lib/api";
 import toast from "react-hot-toast";
 
 type ProductDetailContentProps = {
@@ -36,9 +37,6 @@ type ProductDetails = {
   };
   markets?: Market[];
 };
-
-const BASE_URL = "https://api.api-store.workers.dev";
-const FALLBACK_URL = "https://openapi.programming-hero.com";
 
 const bnNumber = (value: number) => {
   return new Intl.NumberFormat("bn-BD", {
@@ -94,36 +92,15 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
       if (!currentSlug) return;
       setLoading(true);
 
-      const targetSlug = decodeURIComponent(currentSlug).toLowerCase().trim();
+      const targetSlug = decodeURIComponent(currentSlug).trim();
 
       try {
-        let allProducts: any[] = [];
-        const baseUrls = [BASE_URL, FALLBACK_URL];
+        const res = await fetch(
+          `${API_BASE_URL}/api/products/${encodeURIComponent(targetSlug)}`,
+          { cache: "no-store" }
+        );
 
-        for (const base of baseUrls) {
-          try {
-            const res = await fetch(`${base}/api/bazardor/products`, {
-              cache: "no-store",
-            });
-            if (res.ok) {
-              const resData = await res.json();
-              allProducts = Array.isArray(resData)
-                ? resData
-                : resData?.data || [];
-              if (allProducts.length > 0) break;
-            }
-          } catch {
-            // next url
-          }
-        }
-
-        const matchedItem = allProducts.find((item) => {
-          const itemSlug = (item.slug || "").toString().toLowerCase().trim();
-          const itemId = (item.id || "").toString().toLowerCase().trim();
-          return itemSlug === targetSlug || itemId === targetSlug;
-        });
-
-        if (!matchedItem) {
+        if (res.status === 404) {
           if (isMounted) {
             setDetails(null);
             setLoading(false);
@@ -131,39 +108,23 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
           return;
         }
 
-        let singleProductData: ProductDetails | null = null;
-
-        for (const base of baseUrls) {
-          try {
-            const singleRes = await fetch(
-              `${base}/api/bazardor/products/${matchedItem.id}`,
-              { cache: "no-store" }
-            );
-
-            if (singleRes.ok) {
-              const resJson = await singleRes.json();
-              const payload = resJson?.data || resJson;
-
-              if (payload && typeof payload === "object") {
-                singleProductData = {
-                  ...matchedItem,
-                  ...payload,
-                  markets: payload.markets || matchedItem.markets || [],
-                };
-                break;
-              }
-            }
-          } catch {
-            // fallback
-          }
+        if (!res.ok) {
+          throw new Error("Failed to load product details");
         }
 
+        const payload = (await res.json()) as ProductDetails;
+
         if (isMounted) {
-          setDetails(singleProductData || matchedItem);
+          setDetails(
+            payload && typeof payload === "object"
+              ? { ...payload, markets: Array.isArray(payload.markets) ? payload.markets : [] }
+              : null
+          );
           setLoading(false);
         }
       } catch {
         if (isMounted) {
+          setDetails(null);
           setLoading(false);
         }
       }
@@ -178,7 +139,7 @@ const ProductDetailContent = ({ slug }: ProductDetailContentProps) => {
     };
   }, [currentSlug, authPending, session]);
 
-  const markets = details?.markets || [];
+  const markets = useMemo(() => details?.markets ?? [], [details?.markets]);
 
   const marketSummary = useMemo(() => {
     if (!markets || markets.length === 0) {

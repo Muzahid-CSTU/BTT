@@ -9,6 +9,8 @@ import React, {
   type ReactNode,
 } from "react";
 
+import { API_BASE_URL } from "@/lib/api";
+
 export type Product = {
   id: number;
   slug: string;
@@ -37,7 +39,7 @@ type ProductContextType = {
 
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
-const API_URL = "https://openapi.programming-hero.com/api/bazardor/products";
+const API_URL = `${API_BASE_URL}/api/products`;
 
 export const ProductProvider = ({ children }: { children: ReactNode }) => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -71,10 +73,6 @@ export const ProductProvider = ({ children }: { children: ReactNode }) => {
           typeof item.nameBn === "string" &&
           typeof item.today === "number"
       );
-
-      if (validProducts.length === 0) {
-        throw new Error("No valid products found");
-      }
 
       setProducts(validProducts);
     } catch {

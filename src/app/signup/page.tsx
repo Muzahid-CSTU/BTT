@@ -1,15 +1,27 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 
-const SignupPage = () => {
+const getSafeCallbackUrl = (raw: string | null) => {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) {
+    return "/";
+  }
+  return raw;
+};
+
+const SignupForm = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"));
+
   const [loading, setLoading] = useState(false);
-  const [socialLoading, setSocialLoading] = useState<"google" | "github" | null>(null);
+  const [socialLoading, setSocialLoading] = useState<"google" | "github" | null>(
+    null
+  );
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -47,7 +59,6 @@ const SignupPage = () => {
         name,
         email,
         password,
-        callbackURL: "/",
       });
 
       if (error) {
@@ -57,31 +68,39 @@ const SignupPage = () => {
 
       if (data) {
         toast.success("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
-        router.push("/");
+        router.push(callbackUrl);
         router.refresh();
       }
     } catch {
-      toast.error("অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।");
+      toast.error("অ্যাকাউন্ট তৈরি করা যায়নি। আবার চেষ্টা করুন।");
     } finally {
       setLoading(false);
     }
   };
 
   const handleSocialSignIn = async (provider: "google" | "github") => {
+    const label = provider === "google" ? "Google" : "GitHub";
     setSocialLoading(provider);
+
     try {
       localStorage.setItem(
         "auth_toast_message",
-        `${provider === "google" ? "Google" : "GitHub"} অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!`
+        `${label} অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!`
       );
 
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider,
-        callbackURL: "/",
+        callbackURL: callbackUrl,
       });
+
+      if (error) {
+        localStorage.removeItem("auth_toast_message");
+        toast.error(error.message || `${label} অ্যাকাউন্ট সংযুক্ত করা যায়নি!`);
+        setSocialLoading(null);
+      }
     } catch {
       localStorage.removeItem("auth_toast_message");
-      toast.error(`${provider === "google" ? "Google" : "GitHub"} অ্যাকাউন্ট সংযুক্ত করা যায়নি!`);
+      toast.error(`${label} অ্যাকাউন্ট সংযুক্ত করা যায়নি!`);
       setSocialLoading(null);
     }
   };
@@ -89,7 +108,7 @@ const SignupPage = () => {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#f3f6f4] px-4 py-10">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold tracking-tight text-[##1D271F]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1D271F]">
           অ্যাকাউন্ট তৈরি করুন
         </h1>
         <p className="mt-1 text-sm text-gray-500">
@@ -106,6 +125,7 @@ const SignupPage = () => {
             <input
               name="name"
               type="text"
+              autoComplete="name"
               placeholder="যেমন: রহিম উদ্দিন"
               disabled={loading || !!socialLoading}
               className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-[#1D271F] placeholder-gray-400 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 disabled:bg-gray-50"
@@ -120,6 +140,7 @@ const SignupPage = () => {
             <input
               name="email"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               disabled={loading || !!socialLoading}
               className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-[#1D271F] placeholder-gray-400 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 disabled:bg-gray-50"
@@ -134,6 +155,7 @@ const SignupPage = () => {
             <input
               name="password"
               type="password"
+              autoComplete="new-password"
               placeholder="কমপক্ষে ৮ অক্ষর"
               disabled={loading || !!socialLoading}
               className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-[#1D271F] placeholder-gray-400 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 disabled:bg-gray-50"
@@ -148,6 +170,7 @@ const SignupPage = () => {
             <input
               name="confirmPassword"
               type="password"
+              autoComplete="new-password"
               placeholder="আবার লিখুন"
               disabled={loading || !!socialLoading}
               className="w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm text-[#1D271F] placeholder-gray-400 outline-none transition focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 disabled:bg-gray-50"
@@ -205,7 +228,11 @@ const SignupPage = () => {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
               />
             </svg>
-            <span>{socialLoading === "google" ? "লোডিং..." : "Google দিয়ে চালিয়ে যান"}</span>
+            <span>
+              {socialLoading === "google"
+                ? "লোডিং..."
+                : "Google দিয়ে চালিয়ে যান"}
+            </span>
           </button>
 
           <button
@@ -220,14 +247,18 @@ const SignupPage = () => {
             >
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
             </svg>
-            <span>{socialLoading === "github" ? "লোডিং..." : "GitHub দিয়ে চালিয়ে যান"}</span>
+            <span>
+              {socialLoading === "github"
+                ? "লোডিং..."
+                : "GitHub দিয়ে চালিয়ে যান"}
+            </span>
           </button>
         </div>
 
         <p className="mt-5 text-center text-xs text-gray-500">
           অ্যাকাউন্ট আছে?{" "}
           <Link
-            href="/signin"
+            href={`/signin${callbackUrl !== "/" ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`}
             className="font-semibold text-[#058241] hover:underline"
           >
             সাইন ইন করুন
@@ -242,6 +273,14 @@ const SignupPage = () => {
         <span>←</span> হোম পেজে ফিরে যান
       </Link>
     </div>
+  );
+};
+
+const SignupPage = () => {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f3f6f4]" />}>
+      <SignupForm />
+    </Suspense>
   );
 };
 

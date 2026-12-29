@@ -14,7 +14,7 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "বাজার দর",
+  title: "বাজার ট্রেকার",
   description: "নিত্যপ্রয়োজনীয় পণ্যের দৈনন্দিন বাজার দর ও দামের তুলনা",
 };
 

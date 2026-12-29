@@ -80,7 +80,7 @@ const NavbarContent = () => {
 
           <div className="leading-tight">
             <h1 className="text-xl font-bold tracking-tight text-[#1a2a22]">
-              বাজার দর
+              বাজার ট্রেকার
             </h1>
             <p className="text-xs text-[#1D271F]">{currentDate}</p>
           </div>
@@ -130,6 +130,19 @@ const NavbarContent = () => {
                       {session.user.email}
                     </p>
                   </div>
+
+                  {(session.user as { role?: string }).role
+                    ?.split(",")
+                    .map((r) => r.trim())
+                    .includes("admin") && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMenuOpen(false)}
+                      className="block px-4 py-2 text-xs font-semibold text-[#058241] transition hover:bg-emerald-50"
+                    >
+                      🛠️ অ্যাডমিন প্যানেল
+                    </Link>
+                  )}
 
                   <Link
                     href="/profile"

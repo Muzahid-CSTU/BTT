@@ -23,7 +23,11 @@ const ProfilePage = () => {
 
   const handleLogout = async () => {
     try {
-      await authClient.signOut();
+      const { error } = await authClient.signOut();
+      if (error) {
+        toast.error(error.message || "সাইন আউট সম্পন্ন করা যায়নি!");
+        return;
+      }
       toast.success("সফলভাবে সাইন আউট হয়েছে!");
       router.push("/signin");
       router.refresh();
@@ -43,9 +47,13 @@ const ProfilePage = () => {
 
     setUpdating(true);
     try {
-      await authClient.updateUser({
+      const { error } = await authClient.updateUser({
         name: trimmedName,
       });
+      if (error) {
+        toast.error(error.message || "প্রোফাইল আপডেট করতে সমস্যা হয়েছে!");
+        return;
+      }
       toast.success("প্রোফাইল সফলভাবে আপডেট করা হয়েছে!");
       router.refresh();
     } catch {
